@@ -5162,3 +5162,4 @@ h2,h3,h4,summary,.pill-btn,.status-pill,.view-switch__btn,.hero__kicker,.btn {te
  .hero__actions{gap:10px}
  .compare-splitbar {padding-inline:6px; gap:5px}
 }
+@media(max-width:360px){.hub-window__dots{display:none}.hub-window__brand{gap:5px}.topbar__link{font-size:11.5px}}
