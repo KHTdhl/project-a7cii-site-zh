@@ -1,0 +1,131 @@
+<!-- 2026-12-26 · KHTdhl 非官方简体中文译本，基于 ira-koze/project-a7cii v40.0 · GPL-3.0-only --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="arch-title arch-desc" xml:lang="zh-CN">
+  <title id="arch-title">索尼 ILCE-7CM2 三处理器临时内存架构</title>
+  <desc id="arch-desc">主机通过 USB 服务模式连接 AP、CP、视频编解码器和 IMX710 传感器，默认方案仅使用临时内存。</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11141a"/>
+      <stop offset="100%" stop-color="#171b23"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97a3f"/>
+      <stop offset="100%" stop-color="#e0b05c"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97a3f"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" rx="20" fill="url(#bgGrad)" stroke="#2b313d" stroke-width="1.5"/>
+
+  <!-- Subtle technical grid -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <line x1="40" y1="80" x2="920" y2="80"/>
+    <line x1="40" y1="260" x2="920" y2="260"/>
+    <line x1="40" y1="440" x2="920" y2="440"/>
+    <line x1="240" y1="40" x2="240" y2="480"/>
+    <line x1="480" y1="40" x2="480" y2="480"/>
+    <line x1="720" y1="40" x2="720" y2="480"/>
+  </g>
+
+  <!-- Header label -->
+  <text x="36" y="42" fill="#d97a3f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.6">CXD90057 BIONZ XR · 2.01 · 临时内存范围</text>
+  <rect x="748" y="24" width="176" height="24" rx="12" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.4"/>
+  <text x="836" y="40" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">默认不写 NAND</text>
+
+  <!-- Outer Volatile RAM Boundary -->
+  <rect x="242" y="68" width="684" height="416" rx="16" fill="#0d1016" fill-opacity="0.65" stroke="#d97a3f" stroke-opacity="0.35" stroke-dasharray="6 5" stroke-width="1.25"/>
+  <text x="262" y="92" fill="#c5cbd3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">索尼 ILCE-7CM2 · 相机临时内存（取出电池 10–15 秒复原）</text>
+
+  <!-- Host Box -->
+  <g transform="translate(36, 178)">
+    <rect width="166" height="172" rx="14" fill="#1a1e26" stroke="#394150" stroke-width="1.25"/>
+    <text x="16" y="28" fill="#e0b05c" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1">主机启动器</text>
+    <text x="16" y="52" fill="#f4f1eb" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Studio Hub 与命令行</text>
+    <text x="16" y="76" fill="#aeb5bd" font-family="system-ui, sans-serif" font-size="11.5">Win · macOS · Linux</text>
+    <text x="16" y="94" fill="#aeb5bd" font-family="system-ui, sans-serif" font-size="11.5">安卓 OTG · 网桥</text>
+    <line x1="16" y1="112" x2="150" y2="112" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="16" y="132" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">054C:0E8A → 0336</text>
+    <text x="16" y="150" fill="#8f97a3" font-family="ui-monospace, monospace" font-size="10">单次 Jiritsu 会话</text>
+  </g>
+
+  <!-- USB arrow Host -> AP -->
+  <line x1="202" y1="226" x2="274" y2="226" stroke="#d97a3f" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="238" y="216" text-anchor="middle" fill="#e0b05c" font-family="ui-monospace, monospace" font-size="9.5">USB-C</text>
+
+  <!-- AP Node -->
+  <g transform="translate(278, 114)">
+    <rect width="292" height="162" rx="14" fill="#181c24" stroke="#d97a3f" stroke-width="1.5"/>
+    <rect x="0" y="0" width="292" height="4" rx="2" fill="url(#amberGrad)"/>
+    <text x="18" y="28" fill="#d97a3f" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.2">CPU 1 · AP LINUX (AARCH64)</text>
+    <text x="18" y="51" fill="#f4f1eb" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Cortex-A53 · appFw / libmpr</text>
+    <text x="18" y="74" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">Cinema Lab · 16 个 L37 映射模块</text>
+    <text x="18" y="93" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">NEON 示波器 v3 · 23 网格 · 20³ MLUT</text>
+    <text x="18" y="112" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">快门 v22 · Cine EI v4 · 跟焦 · UXMB</text>
+    <text x="18" y="140" fill="#8f97a3" font-family="ui-monospace, monospace" font-size="10">≤65,520 B · 0 LSE · 0 ADRP · 0 NVRAM</text>
+  </g>
+
+  <!-- CP Node -->
+  <g transform="translate(614, 114)">
+    <rect width="292" height="162" rx="14" fill="#181c24" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="292" height="4" rx="2" fill="url(#cyanGrad)"/>
+    <text x="18" y="28" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.2">CPU 2 · CP RTOS (ARMv7-R)</text>
+    <text x="18" y="51" fill="#f4f1eb" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Cortex-R5 · cpapp-b.bin</text>
+    <text x="18" y="74" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">IMX710 SPI · 八通道 SLVS-EC · 双核 LRC</text>
+    <text x="18" y="93" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">CamNrv 3D 降噪 · MBL ISP · Cine EI · 对焦图</text>
+    <text x="18" y="112" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">TRINITY 像素偏移 · 预拍队列控制器</text>
+    <text x="18" y="140" fill="#8f97a3" font-family="ui-monospace, monospace" font-size="10">基址 0x00108000 · 寄存器 0x115780..117000</text>
+  </g>
+
+  <!-- Imola2 Node -->
+  <g transform="translate(278, 314)">
+    <rect width="292" height="148" rx="14" fill="#181c24" stroke="#e0b05c" stroke-opacity="0.8" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#e0b05c" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.2">CPU 3 · 编解码 DSP（MIPS32 / A64）</text>
+    <text x="18" y="51" fill="#f4f1eb" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Imola2 · av-cam.bin</text>
+    <text x="18" y="74" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">2CORE_ESRAM_SPEED（上限 994.3 MP/s）</text>
+    <text x="18" y="93" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">HEVC L6.0 (0xB4) · AVC L6.0 (0x3C) · 高码率</text>
+    <text x="18" y="112" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">4K/5.7K/6.9K OG · VIPT 一致 · 90 次同步</text>
+    <text x="18" y="134" fill="#8f97a3" font-family="ui-monospace, monospace" font-size="10">物理地址 0x401000000 · 颗粒调节就绪</text>
+  </g>
+
+  <!-- IMX710 Sensor Node -->
+  <g transform="translate(614, 314)">
+    <rect width="292" height="148" rx="14" fill="#181c24" stroke="#10b981" stroke-opacity="0.85" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#34d399" font-family="ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="1.2">图像传感器 · 72 MHz MCLK</text>
+    <text x="18" y="51" fill="#f4f1eb" font-family="system-ui, sans-serif" font-size="16" font-weight="700">IMX710 3300 万像素全画幅</text>
+    <text x="18" y="74" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">12 位 7008×4672 (33.89 ms @ 24p/25p OG)</text>
+    <text x="18" y="93" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">11 位 3504×2328 (12.41 ms @ 50p/60p FF)</text>
+    <text x="18" y="112" fill="#c5cbd3" font-family="system-ui, sans-serif" font-size="11.5">11 位 3×3 2334×1554 (8.52 ms @ 50/60/100p)</text>
+    <text x="18" y="134" fill="#8f97a3" font-family="ui-monospace, monospace" font-size="10">H≥356 (11b) · H≥488 (12b) · 双 ISO 800/3200</text>
+  </g>
+
+  <!-- Interconnects -->
+  <!-- AP <-> CP -->
+  <line x1="570" y1="176" x2="610" y2="176" stroke="#38bdf8" stroke-width="1.8" marker-start="url(#arrowCyan)" marker-end="url(#arrowCyan)"/>
+  <text x="592" y="166" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="9">IPC/DMA</text>
+
+  <!-- Wake-Heal AP -> CP -->
+  <line x1="570" y1="224" x2="610" y2="224" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowGreen)"/>
+  <text x="592" y="242" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="8.5">唤醒恢复</text>
+
+  <!-- AP <-> Imola2 -->
+  <line x1="424" y1="276" x2="424" y2="310" stroke="#d97a3f" stroke-width="1.8" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <text x="434" y="298" fill="#e0b05c" font-family="ui-monospace, monospace" font-size="9.5">libmpr MP4 / 0x459f10</text>
+
+  <!-- IMX710 -> CP -->
+  <line x1="760" y1="314" x2="760" y2="280" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="770" y="298" fill="#34d399" font-family="ui-monospace, monospace" font-size="9.5">八通道 SLVS-EC</text>
+
+  <!-- CP -> Imola2 diagonal DMM YC -->
+  <path d="M 614 252 L 592 252 L 592 388 L 574 388" fill="none" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowCyan)"/>
+  <text x="592" y="346" text-anchor="middle" fill="#8f97a3" font-family="ui-monospace, monospace" font-size="8.5" transform="rotate(-90 592 346)">DMM YC 4336×2438</text>
+</svg>
